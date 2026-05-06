@@ -1,0 +1,30 @@
+:root {
+  --card-radius: 14px;
+}
+
+.card {
+  border-radius: var(--card-radius);
+}
+
+.card-header {
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+}
+
+.table thead th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+

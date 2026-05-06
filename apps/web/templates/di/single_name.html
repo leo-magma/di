@@ -1,0 +1,102 @@
+{% extends "di/base.html" %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-xl-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Inputs</div>
+      <div class="card-body">
+        <form method="get" class="vstack gap-2">
+          <label class="form-label mb-0">Symbol</label>
+          <input class="form-control" name="symbol" value="{{ symbol }}" />
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label mb-0">Horizon</label>
+              <input class="form-control" type="number" min="1" max="60" name="horizon" value="{{ horizon }}" />
+            </div>
+            <div class="col-6">
+              <label class="form-label mb-0">Block</label>
+              <input class="form-control" type="number" min="1" max="20" name="block" value="{{ block }}" />
+            </div>
+          </div>
+
+          <label class="form-label mb-0">Simulations</label>
+          <input class="form-control" type="number" min="500" step="500" name="n_sims" value="{{ n_sims }}" />
+
+          <label class="form-label mb-0">Scenario</label>
+          <select class="form-select" name="scenario">
+            <option value="base" {% if scenario == "base" %}selected{% endif %}>Base (bootstrap)</option>
+            <option value="volup" {% if scenario == "volup" %}selected{% endif %}>VolUp</option>
+            <option value="correlationbreak" {% if scenario == "correlationbreak" %}selected{% endif %}>CorrelationBreak</option>
+            <option value="historicalshock" {% if scenario == "historicalshock" %}selected{% endif %}>HistoricalShock</option>
+          </select>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label mb-0">Vol mult</label>
+              <input class="form-control" type="number" step="0.1" name="vol_mult" value="{{ vol_mult }}" />
+            </div>
+            <div class="col-6">
+              <label class="form-label mb-0">Corr mult</label>
+              <input class="form-control" type="number" step="0.05" name="corr_mult" value="{{ corr_mult }}" />
+            </div>
+          </div>
+
+          <label class="form-label mb-0">Shock (simple ret)</label>
+          <input class="form-control" type="number" step="0.01" name="shock" value="{{ shock }}" />
+
+          <button class="btn btn-dark mt-2">Run</button>
+        </form>
+      </div>
+    </div>
+
+    {% if metrics %}
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-white fw-semibold">Metrics</div>
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-4">
+            <div class="metric-label">VaR(1%)</div>
+            <div class="h5 mb-0">{{ metrics.var|floatformat:0 }}</div>
+          </div>
+          <div class="col-4">
+            <div class="metric-label">ES(1%)</div>
+            <div class="h5 mb-0">{{ metrics.es|floatformat:0 }}</div>
+          </div>
+          <div class="col-4">
+            <div class="metric-label">Med DD</div>
+            <div class="h5 mb-0">{{ metrics.median_dd|floatformat:3 }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-12 col-xl-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Price</div>
+      <div class="card-body p-0">
+        {% if chart_html %}
+          <div class="p-2">{{ chart_html|safe }}</div>
+        {% else %}
+          <div class="p-3 text-secondary">No data. Ingest first.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-white fw-semibold">PnL distribution</div>
+      <div class="card-body p-0">
+        {% if pnl_hist_html %}
+          <div class="p-2">{{ pnl_hist_html|safe }}</div>
+        {% else %}
+          <div class="p-3 text-secondary">Not enough history (~60+ days) or no data.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

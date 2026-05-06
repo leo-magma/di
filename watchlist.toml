@@ -1,0 +1,13 @@
+[ingest]
+# provider: yfinance | stooq | local_csv
+provider = "yfinance"
+
+# default date range used only when symbol has no history yet
+default_start = "2015-01-01"
+
+# symbols for daily ingest (edit freely)
+symbols = ["AAPL", "MSFT"]
+
+[export]
+enabled = true
+format = "parquet" # parquet|csv

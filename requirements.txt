@@ -1,0 +1,16 @@
+streamlit
+duckdb
+pandas
+numpy
+scipy
+scikit-learn
+pandas-datareader
+yfinance
+python-dotenv
+plotly
+pyarrow
+django
+django-htmx
+
+# Install this repo as an editable package (enables `import tradingdesk_*`)
+-e .

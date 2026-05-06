@@ -1,0 +1,45 @@
+{% extends "di/base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex align-items-center justify-content-between">
+    <div class="fw-semibold">Data Quality</div>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'di:ingest' %}">Go to ingest</a>
+  </div>
+  <div class="card-body p-0">
+    {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>created_at</th>
+            <th>symbol</th>
+            <th>date</th>
+            <th>level</th>
+            <th>code</th>
+            <th>message</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td class="text-nowrap">{{ r.created_at }}</td>
+            <td>{{ r.symbol|default:"-" }}</td>
+            <td class="text-nowrap">{{ r.date|default:"-" }}</td>
+            <td>{{ r.level }}</td>
+            <td><code>{{ r.code }}</code></td>
+            <td class="text-truncate" style="max-width: 520px">{{ r.message }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="p-3">
+      <div class="alert alert-success mb-0">data_quality は空です。</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

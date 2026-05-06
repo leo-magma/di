@@ -1,0 +1,146 @@
+{% extends "di/base.html" %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-xl-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Ingest (daily)</div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" class="vstack gap-3">
+          {% csrf_token %}
+
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Provider</label>
+              {{ form.provider }}
+              {% if form.provider.errors %}<div class="text-danger small">{{ form.provider.errors }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Symbols</label>
+              {{ form.symbols }}
+              <div class="form-text">{{ form.symbols.help_text }}</div>
+              {% if form.symbols.errors %}<div class="text-danger small">{{ form.symbols.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Start</label>
+              {{ form.start }}
+              {% if form.start.errors %}<div class="text-danger small">{{ form.start.errors }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">End</label>
+              {{ form.end }}
+              {% if form.end.errors %}<div class="text-danger small">{{ form.end.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-12">
+              <label class="form-label">CSV file (for CSV upload)</label>
+              {{ form.csv_file }}
+              {% if form.csv_file.errors %}<div class="text-danger small">{{ form.csv_file.errors }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Upload symbol (optional)</label>
+              {{ form.upload_symbol }}
+              <div class="form-text">{{ form.upload_symbol.help_text }}</div>
+            </div>
+          </div>
+
+          <button class="btn btn-dark">Run ingest</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Tips</div>
+      <div class="card-body">
+        <ul class="mb-0">
+          <li>Yahoo/外部アクセスがブロックされると <code>FETCH_FAILED</code> が data_quality に記録されます。</li>
+          <li>CSVアップロードは <code>date</code>, <code>close</code> が必須です。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-0">
+  <div class="col-12 col-xl-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Results</div>
+      <div class="card-body p-0">
+        {% if results %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>symbol</th>
+                <th class="text-end">rows_fetched</th>
+                <th class="text-end">rows_upserted</th>
+                <th class="text-end">quality_issues</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in results %}
+              <tr>
+                <td><code>{{ r.symbol }}</code></td>
+                <td class="text-end">{{ r.rows_fetched }}</td>
+                <td class="text-end">{{ r.rows_upserted }}</td>
+                <td class="text-end">{{ r.quality_issues }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="p-3 text-secondary">No results yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Recent data_quality</div>
+      <div class="card-body p-0">
+        {% if last_dq %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>created_at</th>
+                <th>symbol</th>
+                <th>level</th>
+                <th>code</th>
+                <th>message</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in last_dq %}
+              <tr>
+                <td class="text-nowrap">{{ r.created_at }}</td>
+                <td>{{ r.symbol|default:"-" }}</td>
+                <td>{{ r.level }}</td>
+                <td><code>{{ r.code }}</code></td>
+                <td class="text-truncate" style="max-width: 420px">{{ r.message }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="p-3 text-secondary">No data_quality rows.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

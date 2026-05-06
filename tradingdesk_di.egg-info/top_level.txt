@@ -1,0 +1,2 @@
+tradingdesk_core
+tradingdesk_data

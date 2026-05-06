@@ -1,0 +1,96 @@
+{% extends "di/base.html" %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-xl-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Inputs</div>
+      <div class="card-body">
+        <form method="get" class="vstack gap-2">
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <label class="form-label mb-0">Symbols</label>
+          <input class="form-control" name="symbols" value="{{ symbols }}" />
+          <div class="form-text">Comma separated</div>
+
+          <label class="form-label mb-0">Weights</label>
+          <input class="form-control" name="weights" value="{{ weights }}" />
+          <div class="form-text">Same length as symbols</div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label mb-0">Horizon</label>
+              <input class="form-control" type="number" min="1" max="60" name="horizon" value="{{ horizon }}" />
+            </div>
+            <div class="col-6">
+              <label class="form-label mb-0">Block</label>
+              <input class="form-control" type="number" min="1" max="20" name="block" value="{{ block }}" />
+            </div>
+          </div>
+
+          <label class="form-label mb-0">Simulations</label>
+          <input class="form-control" type="number" min="500" step="500" name="n_sims" value="{{ n_sims }}" />
+
+          <label class="form-label mb-0">Target VaR(1%) (JPY)</label>
+          <input class="form-control" type="number" step="1000" name="target_var" value="{{ target_var }}" />
+
+          <button class="btn btn-dark mt-2">Run</button>
+        </form>
+      </div>
+    </div>
+
+    {% if metrics %}
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-white fw-semibold">Metrics</div>
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-4">
+            <div class="metric-label">VaR(1%)</div>
+            <div class="h5 mb-0">{{ metrics.var|floatformat:0 }}</div>
+          </div>
+          <div class="col-4">
+            <div class="metric-label">ES(1%)</div>
+            <div class="h5 mb-0">{{ metrics.es|floatformat:0 }}</div>
+          </div>
+          <div class="col-4">
+            <div class="metric-label">Med DD</div>
+            <div class="h5 mb-0">{{ metrics.median_dd|floatformat:3 }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if rec %}
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-white fw-semibold">Recommendation</div>
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div class="text-secondary">Recommended scale</div>
+          <div class="fw-semibold">{{ rec.scale|floatformat:2 }}</div>
+        </div>
+        <hr />
+        <div class="small text-secondary mb-2">recommended_weights</div>
+        <pre class="mb-0"><code>{{ rec.recommended_weights }}</code></pre>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-12 col-xl-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">PnL distribution</div>
+      <div class="card-body p-0">
+        {% if pnl_hist_html %}
+          <div class="p-2">{{ pnl_hist_html|safe }}</div>
+        {% else %}
+          <div class="p-3 text-secondary">No results yet. Ingest first and run.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,43 @@
+[project]
+name = "tradingdesk-di"
+version = "0.1.0"
+description = "Trading desk DI: dashboard + scenario/forecast + alerts (local MVP)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "streamlit>=1.41",
+  "duckdb>=1.1.3",
+  "pandas>=2.2",
+  "numpy>=2.0",
+  "scipy>=1.12",
+  "scikit-learn>=1.5",
+  "pandas-datareader>=0.10.0",
+  "yfinance>=0.2.54",
+  "python-dotenv>=1.0.1",
+  "plotly>=5.24",
+  "pyarrow>=16.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tradingdesk_data", "tradingdesk_core"]
+
+[tool.setuptools.package-dir]
+tradingdesk_data = "packages/data/tradingdesk_data"
+tradingdesk_core = "packages/core/tradingdesk_core"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.uv]
+dev-dependencies = [
+  "ruff>=0.6.9",
+]
+

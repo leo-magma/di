@@ -1,0 +1,76 @@
+{% extends "di/base.html" %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-xl-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <div class="fw-semibold">Desk Overview</div>
+        <div class="text-secondary small">ウォッチリストの最新値・前日比・価格推移</div>
+      </div>
+      <div class="card-body">
+        <form class="row g-2 align-items-end mb-3" method="get">
+          <div class="col-12 col-md-9">
+            <label class="form-label">Watchlist</label>
+            <input class="form-control" name="watchlist" value="{{ watchlist }}" placeholder="AAPL,MSFT" />
+          </div>
+          <div class="col-12 col-md-3">
+            <button class="btn btn-dark w-100">Refresh</button>
+          </div>
+        </form>
+
+        {% if has_data %}
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>symbol</th>
+                    <th class="text-end">close</th>
+                    <th class="text-end">ret_1d</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in table_rows %}
+                  <tr>
+                    <td><code>{{ r.symbol }}</code></td>
+                    <td class="text-end">{{ r.close|floatformat:2 }}</td>
+                    <td class="text-end {% if r.ret_1d < 0 %}text-danger{% else %}text-success{% endif %}">
+                      {{ r.ret_1d|floatformat:4 }}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="card border-0 bg-body">
+              <div class="card-body p-0">
+                {{ chart_html|safe }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning mb-0">
+          データがありません。まず <a href="{% url 'di:ingest' %}">Ingest</a> から取り込みしてください。
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-xl-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Quick actions</div>
+      <div class="card-body">
+        <a class="btn btn-dark w-100 mb-2" href="{% url 'di:ingest' %}">Run ingest</a>
+        <a class="btn btn-outline-secondary w-100" href="{% url 'di:data_quality' %}">View data quality</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
